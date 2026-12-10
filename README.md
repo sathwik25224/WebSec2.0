@@ -2,6 +2,14 @@
 
 Blue Hour is a 40-minute live vulnerability discovery and reporting event site. It runs on Next.js with Neon Serverless Postgres. QuickCart deliberately contains training-only vulnerabilities; deploy it only to an event-scoped environment with a dedicated database.
 
+## Event checklist
+
+1. Create an isolated test database and use separate, randomly generated team and organizer secrets.
+2. Run the migration and database verification commands below. Test the team flow in a separate browser session from the organizer console.
+3. Use synthetic data throughout. Restrict access to event participants and close access after scoring.
+
+[Session handling](lib/auth.js) · [Rate limits](lib/rate-limit.js) · [Database layer](lib/db.js)
+
 ## Requirements
 
 - Node.js 20+ for production (Node 18 is supported by the pinned local Neon driver)

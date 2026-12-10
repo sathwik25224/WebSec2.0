@@ -13,6 +13,6 @@ export async function POST(request) {
     response.cookies.set(teamCookie(), await createTeamSession(team.id), { httpOnly: true, sameSite: 'strict', path: '/', secure: process.env.NODE_ENV === 'production', maxAge: 60 * 60 * 24 });
     return response;
   } catch (error) {
-    return NextResponse.json({ error: error.message || 'Could not create team.' }, { status: error.message?.includes('Too many') ? 429 : 400 });
+    return NextResponse.json({ error: 'Could not create team.' }, { status: error.message?.includes('Too many') ? 429 : 400 });
   }
 }

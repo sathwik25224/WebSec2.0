@@ -6,7 +6,7 @@ import { enforceRateLimit, enforceRateLimitKey } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 const json = (data, status = 200) => NextResponse.json(data, { status, headers: { 'Cache-Control': 'no-store' } });
-const fail = (error) => json({ error: error.message || 'Request failed.' }, error.message?.includes('Unauthorized') ? 401 : error.message?.includes('locked') ? 423 : error.message?.includes('Too many') ? 429 : 400);
+const fail = (error) => json({ error: 'Request failed. Check your input and session.' }, error.message?.includes('Unauthorized') ? 401 : error.message?.includes('locked') ? 423 : error.message?.includes('Too many') ? 429 : 400);
 const organizer = () => isOrganizer(cookies().get(organizerCookie())?.value);
 async function body(request) { try { return await request.json(); } catch { return {}; } }
 async function requireTeam(expectedCode) {

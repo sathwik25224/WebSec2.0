@@ -7,3 +7,7 @@ blue-hour-backup.sqlite*
 .vercel
 .env*
 !.env.example
+
+.env
+.env.*
+!.env.example
